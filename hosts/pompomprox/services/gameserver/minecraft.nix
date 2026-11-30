@@ -27,6 +27,18 @@
         difficulty = "normal";
         online-mode = true;
         white-list = true;
+        spawn-protection = 0;
+      };
+
+      whitelist = {
+        InvitedToHell = "924e545e-73df-407d-9949-5b86edb13f05";
+        InvitedToHeaven = "935f9293-6072-4a55-9379-247a16c3792c";
+        RumpelKuh = "43ebbdfd-f3b7-4fae-ae73-e9abb46afa8f";
+      };
+
+      operators = {
+        InvitedToHell = "924e545e-73df-407d-9949-5b86edb13f05";
+        InvitedToHeaven = "935f9293-6072-4a55-9379-247a16c3792c";
       };
 
       #symlinks."mods" = "/var/lib/minecraft/mods";

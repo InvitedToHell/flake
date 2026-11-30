@@ -14,6 +14,7 @@
     ./navidrome/navidrome.nix
     ./pocket-id/pocket-id.nix
     ./tiny-auth/tiny-auth.nix
-    ./minecraft/minecraft.nix
+    ./gameserver/minecraft.nix
+    ./gameserver/minecraft-2.nix
   ];
 }
