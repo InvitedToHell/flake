@@ -5,7 +5,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-UPSTREAM = "http://127.0.0.1:9078/ms/api/lastfm/cider"
+UPSTREAM = "http://127.0.0.1:9078/api/lastfm/cider"
 TOKEN = os.environ.get("MS_LFM_TOKEN", "")
 
 

@@ -11,7 +11,7 @@ let
     config.allowUnfree = true;
   };
 
-  baseUrl = "https://fm.${config.matrixDomain}/ms";
+  baseUrl = "https://ms.${config.domain}";
 
   configJson = builtins.toJSON {
     port = 9078;
@@ -64,7 +64,7 @@ in
       PORT = "9078";
       BASE_URL = baseUrl;
       TRUST_PROXY = "true";
-      ALLOWED_HOSTS = "fm.${config.matrixDomain}";
+      ALLOWED_HOSTS = "ms.${config.domain}";
     };
 
     serviceConfig = {
@@ -119,14 +119,13 @@ in
     };
   };
 
-  services.caddy.virtualHosts."fm.${config.matrixDomain}".extraConfig = ''
-    @multiScrobblerIngress path /ms/apis/audioscrobbler /ms/apis/audioscrobbler/*
-    handle @multiScrobblerIngress {
+  services.caddy.virtualHosts."ms.${config.domain}".extraConfig = ''
+    @scrobblerIngress path /apis/audioscrobbler /apis/audioscrobbler/*
+    handle @scrobblerIngress {
       reverse_proxy 127.0.0.1:9079
     }
 
-    @multiScrobbler path /ms /ms/*
-    handle @multiScrobbler {
+    handle {
       forward_auth 127.0.0.1:3030 {
         uri /api/auth/caddy
         copy_headers Remote-User Remote-Email Remote-Name
