@@ -23,6 +23,12 @@
 
     firewall = {
       enable = true;
+      extraCommands = ''
+        iptables -I nixos-fw 1 ! -i lo -p tcp --dport 9078 -j DROP
+        ip6tables -I nixos-fw 1 ! -i lo -p tcp --dport 9078 -j DROP
+        iptables -I nixos-fw 1 ! -i lo -p tcp --dport 9079 -j DROP
+        ip6tables -I nixos-fw 1 ! -i lo -p tcp --dport 9079 -j DROP
+      '';
       allowedTCPPortRanges = [
         {
           from = 1;

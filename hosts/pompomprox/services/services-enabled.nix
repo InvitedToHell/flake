@@ -7,6 +7,7 @@
     ./fail2ban/fail2ban.nix
     ./immich/immich.nix
     ./koito/koito.nix
+    ./multi-scrobbler/multi-scrobbler.nix
     ./matrix/matrix.nix
     ./matrix/matrixrtc.nix
     ./matrix/bridges/whatsapp.nix

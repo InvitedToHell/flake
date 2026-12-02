@@ -13,6 +13,8 @@
       APPURL = "https://auth.${config.domain}";
       SERVER_PORT = 3030;
       AUTH_TRUSTEDPROXIES = "127.0.0.1";
+      APPS_MULTISCROBBLER_CONFIG_DOMAIN = "fm.${config.matrixDomain}";
+      APPS_MULTISCROBBLER_OAUTH_GROUPS = "admin";
     };
   };
 
