@@ -30,6 +30,7 @@
         }
       ];
       allowedUDPPorts = [
+        443
         41641
       ];
       allowedUDPPortRanges = [

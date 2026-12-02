@@ -6,6 +6,7 @@
     ./degoog/degoog.nix
     ./fail2ban/fail2ban.nix
     ./immich/immich.nix
+    ./koito/koito.nix
     ./matrix/matrix.nix
     ./matrix/matrixrtc.nix
     ./matrix/bridges/whatsapp.nix
