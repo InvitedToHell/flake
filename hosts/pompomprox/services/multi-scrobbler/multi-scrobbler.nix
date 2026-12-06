@@ -19,11 +19,23 @@ let
 
     sources = [
       {
+        id = "applemusic";
+        name = "Apple Music";
+        type = "applemusic";
+        configureAs = "source";
+        enable = true;
+        data = {
+          token = "[[APPLEMUSIC_TOKEN]]";
+          mediaUserToken = "[[APPLEMUSIC_MEDIA_USER_TOKEN]]";
+          origin = "https://music.apple.com";
+        };
+      }
+      {
         id = "cider";
         name = "Cider";
         type = "endpointlfm";
         configureAs = "source";
-        enable = true;
+        enable = false;
         data = {
           apiKey = "cider";
           slug = "cider";
