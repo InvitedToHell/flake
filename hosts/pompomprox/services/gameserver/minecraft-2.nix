@@ -49,6 +49,10 @@
       Sophie27268 = "306b1ebb-358e-42bb-8e9e-7666f339a063";
       Katerium = "c37f2071-1f6a-41ce-aa31-2d81d4d408ed";
       joel161 = "f7d091e7-9b98-4f68-82c6-5724ad34b6f0";
+      SickSnipes = "4b7453e8-d95e-451a-8851-e14b47110803";
+      Qiqi_is_op = "6764df16-bfd6-4ff3-99d3-6ec61872b6d5";
+      Sonnenstrahl_100 = "6ae73c7a-cbab-4f83-92e5-15e926be50d5";
+      Laizy_Dude = "4587adca-4c6d-4ad0-b16f-6f214503a2f9";
 };
 
     operators = {
