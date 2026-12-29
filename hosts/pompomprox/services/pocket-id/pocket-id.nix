@@ -1,8 +1,12 @@
-{ config, ... }:
+{ config, inputs, pkgs, ... }:
 
+let
+  pkgs-unstable = inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   services.pocket-id = {
     enable = true;
+    package = pkgs-unstable.pocket-id;
 
     credentials = {
       ENCRYPTION_KEY = "/etc/secret/pocket-id/encryption-key";
