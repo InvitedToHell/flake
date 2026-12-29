@@ -6,12 +6,12 @@
     ./degoog/degoog.nix
     ./fail2ban/fail2ban.nix
     ./immich/immich.nix
-    ./koito/koito.nix
+#    ./koito/koito.nix
     ./multi-scrobbler/multi-scrobbler.nix
     ./matrix/matrix.nix
     ./matrix/matrixrtc.nix
-    ./matrix/bridges/whatsapp.nix
-    ./matrix/bridges/signal.nix
+#    ./matrix/bridges/whatsapp.nix
+#    ./matrix/bridges/signal.nix
 #    ./matrix/bridges/discord.nix
     ./navidrome/navidrome.nix
     ./pocket-id/pocket-id.nix

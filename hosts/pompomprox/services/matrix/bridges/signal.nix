@@ -4,7 +4,7 @@ let
   pkgs-unstable = inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
-  services.mautrix-signal.package = pkgs-unstable.mautrix-signal.override { withGoolm = true; };
+#  services.mautrix-signal.package = pkgs-unstable.mautrix-signal.override { withGoolm = true; };
 
   services.mautrix-signal = {
     enable = true;
