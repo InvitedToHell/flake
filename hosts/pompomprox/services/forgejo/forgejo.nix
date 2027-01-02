@@ -48,6 +48,7 @@ let
 
   customFiles = {
     "templates/home.tmpl" = ./templates/home.tmpl;
+    "templates/custom/signin_mid.tmpl" = ./templates/custom/signin_mid.tmpl;
     "templates/user/auth/oauth_container.tmpl" = "${renamedTemplates}/oauth_container.tmpl";
     "templates/user/settings/security/accountlinks.tmpl" = "${renamedTemplates}/accountlinks.tmpl";
     "public/assets/fonts/atkinson-hyperlegible-mono.woff2" = font;
@@ -169,6 +170,7 @@ in
   systemd.tmpfiles.rules =
     map (dir: "d '${cfg.customDir}/${dir}' 0750 ${cfg.user} ${cfg.group} - -") [
       "templates"
+      "templates/custom"
       "templates/user"
       "templates/user/auth"
       "templates/user/settings"
