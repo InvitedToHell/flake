@@ -1,0 +1,62 @@
+{{template "base/head" .}}
+<div role="main" aria-label="{{if .IsSigned}}{{ctx.Locale.Tr "dashboard"}}{{else}}{{ctx.Locale.Tr "home"}}{{end}}" class="page-content home">
+  <div class="tw-mb-8 tw-px-8">
+    <div class="center">
+      <div class="pompom-hero">
+        <img class="pompom-logo" width="2000" height="887" src="{{AssetUrlPrefix}}/img/home-logo.webp" alt="pompomsoft">
+        <h1 class="ui icon header title">{{AppName}}</h1>
+        <h2>{{AppSlogan}}</h2>
+      </div>
+      <div class="pompom-cards">
+        <div class="pompom-card">
+          <h2>Explore</h2>
+          <p>Have a look at the <a href="{{AppSubUrl}}/explore/repos">public repositories</a>. No account needed.</p>
+        </div>
+        <div class="pompom-card">
+          <h2>Invite-only</h2>
+          <p>Accounts are for friends and collaborators. <a href="{{AppSubUrl}}/user/login">Sign in</a> with Pocket ID.</p>
+        </div>
+        <div class="pompom-card">
+          <h2>Self-hosted</h2>
+          <p>Runs on our own server, powered by <a href="https://forgejo.org">Forgejo</a> and NixOS.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .pompom-hero {
+    /* home-header.jpg is optional, the gradient shows without it */
+    background:
+      url("{{AssetUrlPrefix}}/img/home-header.jpg") center / cover no-repeat,
+      linear-gradient(20deg, var(--color-secondary), var(--color-primary));
+    border-radius: 0.5em;
+    padding: 2rem 1rem 7rem;
+  }
+
+  .pompom-logo {
+    width: min(38rem, 100%);
+    height: auto;
+    /* white sticker outline, the logo is black on transparent */
+    filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+  }
+
+  .pompom-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    max-width: 75rem;
+    margin: -5rem auto 0;
+    padding-inline: 1.5rem;
+  }
+
+  .pompom-card {
+    background-color: var(--color-box-body);
+    border: 1px solid var(--color-primary);
+    border-radius: 0.5em;
+    padding: 1.25rem;
+    text-align: left;
+    font-size: 1.1rem;
+  }
+</style>
+{{template "base/footer" .}}
