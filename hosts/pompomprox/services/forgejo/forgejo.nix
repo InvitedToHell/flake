@@ -29,14 +29,27 @@ let
     "favicon.svg"
     "favicon.png"
     "apple-touch-icon.png"
-    "home-header.jpg"
     "home-logo.webp"
   ];
 
   font = "${pkgs.atkinson-hyperlegible-mono.webfont}/share/fonts/woff2/AtkinsonHyperlegibleMono[wght].woff2";
 
+  renamedTemplates = pkgs.runCommand "forgejo-renamed-templates" { } ''
+    mkdir -p $out
+    substitute ${cfg.package.data}/templates/user/auth/oauth_container.tmpl $out/oauth_container.tmpl \
+      --replace-fail '"sign_in_with_provider" $provider.DisplayName}}' \
+        '"sign_in_with_provider" (or (and (eq $provider.DisplayName "Pocket ID") "PompomID") $provider.DisplayName)}}'
+    substitute ${cfg.package.data}/templates/user/settings/security/accountlinks.tmpl $out/accountlinks.tmpl \
+      --replace-fail '{{$provider.DisplayName}}' \
+        '{{or (and (eq $provider.DisplayName "Pocket ID") "PompomID") $provider.DisplayName}}' \
+      --replace-fail '{{$loginSource.Name}}' \
+        '{{or (and (eq $loginSource.Name "Pocket ID") "PompomID") $loginSource.Name}}'
+  '';
+
   customFiles = {
     "templates/home.tmpl" = ./templates/home.tmpl;
+    "templates/user/auth/oauth_container.tmpl" = "${renamedTemplates}/oauth_container.tmpl";
+    "templates/user/settings/security/accountlinks.tmpl" = "${renamedTemplates}/accountlinks.tmpl";
     "public/assets/fonts/atkinson-hyperlegible-mono.woff2" = font;
   }
   // lib.listToAttrs (
@@ -156,6 +169,10 @@ in
   systemd.tmpfiles.rules =
     map (dir: "d '${cfg.customDir}/${dir}' 0750 ${cfg.user} ${cfg.group} - -") [
       "templates"
+      "templates/user"
+      "templates/user/auth"
+      "templates/user/settings"
+      "templates/user/settings/security"
       "public"
       "public/assets"
       "public/assets/css"

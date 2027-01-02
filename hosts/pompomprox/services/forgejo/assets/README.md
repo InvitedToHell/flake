@@ -7,4 +7,3 @@ automatically on the next rebuild:
 - `logo.svg`, `logo.png`
 - `favicon.svg`, `favicon.png`
 - `apple-touch-icon.png`
-- `home-header.jpg` (background of the landing page)
