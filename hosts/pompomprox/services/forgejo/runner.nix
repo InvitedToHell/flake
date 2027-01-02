@@ -9,7 +9,7 @@ let
   # Site administration -> Actions -> Runners -> Create new runner
   # Put the UUID here and the token into /etc/secret/forgejo/runner-token.
   # The runner stays off as long as this is null.
-  uuid = null;
+  uuid = "a4400a46-4b81-4d06-ab73-bfe9315d3b4a";
 in
 {
   # Not in 26.05 yet
